@@ -9,7 +9,7 @@ In kit mode the helpers come from the repo's kit. Read its exports before writin
 - **Shake.** 100–300 ms, and it decays.
 - **Hit-stop.** Only on a big moment, 30–80 ms. Never on every hit.
 - **Sparks.** A couple of dozen, off the play area, recycled from a pool. Seed them from their own generator, never from the session's `random()`.
-- **Sound.** A Web Audio blip, pitch within ±5%. No sample file. The session's `random()` must not feed audio.
+- **Sound.** A Web Audio blip, pitch within ±5%. No sample file. The session's `random()` must not feed audio. For more than a blip (effect presets, a music loop), use the `jongem-sound` library and its skill from the same marketplace. It synthesizes everything in code.
 - **Reduced motion.** When the player prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')`), decorative motion is off: sparks, squash, and shake.
 
 The session's `random()` is for the rules only. Decoration that draws from it shifts the numbers the rules get next, so the same inputs stop producing the same play.

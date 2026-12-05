@@ -11,7 +11,28 @@
       "source": "./plugins/jongem-game",
       "description": "Take one game idea to a tested, upload-ready JonGem web game: spec, scaffold, implement, playtest, balance, juice, publish draft.",
       "category": "development",
-      "tags": ["game", "html5", "canvas", "jongem"]
+      "tags": [
+        "game",
+        "html5",
+        "canvas",
+        "jongem"
+      ]
+    },
+    {
+      "name": "jongem-sound",
+      "source": {
+        "source": "github",
+        "repo": "diominor/jongem-sound"
+      },
+      "description": "Add sound effects and a chiptune music loop to a web game from a plain description. Synthesized in code: no audio files.",
+      "category": "development",
+      "tags": [
+        "game",
+        "audio",
+        "sfx",
+        "chiptune",
+        "music"
+      ]
     }
   ]
 }

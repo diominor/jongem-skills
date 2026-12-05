@@ -1,6 +1,6 @@
 {
   "name": "jongem-game",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Take one game idea to a tested, upload-ready JonGem web game: spec, scaffold, implement, playtest, balance, juice, publish draft.",
   "author": {
     "name": "diominor",
@@ -9,5 +9,11 @@
   "homepage": "https://github.com/diominor/jongem-skills",
   "repository": "https://github.com/diominor/jongem-skills",
   "license": "MIT",
-  "keywords": ["jongem", "game", "html5", "canvas", "skill"]
+  "keywords": [
+    "jongem",
+    "game",
+    "html5",
+    "canvas",
+    "skill"
+  ]
 }

@@ -6,7 +6,10 @@
 
 ## 무엇이 들어 있나
 
-플러그인 하나, `jongem-game`입니다.
+플러그인은 둘입니다.
+
+- **`jongem-game`**: 아이디어 한 문장에서 업로드 초안까지. 아래 표가 이 플러그인입니다.
+- **`jongem-sound`**: 말로 설명한 효과음과 칩튠 배경음악을 게임에 붙입니다. 소리는 코드로 합성하며 음원 파일이 없습니다. 라이브러리와 스킬은 [diominor/jongem-sound](https://github.com/diominor/jongem-sound)에 있고, `/plugin install jongem-sound@jongem-skills`로 설치합니다.
 
 | 구성 | 내용 |
 | --- | --- |
