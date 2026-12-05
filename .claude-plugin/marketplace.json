@@ -1,0 +1,17 @@
+{
+  "name": "jongem-skills",
+  "description": "Agent skills for building original games for the JonGem hub",
+  "owner": {
+    "name": "diominor",
+    "url": "https://github.com/diominor"
+  },
+  "plugins": [
+    {
+      "name": "jongem-game",
+      "source": "./plugins/jongem-game",
+      "description": "Take one game idea to a tested, upload-ready JonGem web game: spec, scaffold, implement, playtest, balance, juice, publish draft.",
+      "category": "development",
+      "tags": ["game", "html5", "canvas", "jongem"]
+    }
+  ]
+}

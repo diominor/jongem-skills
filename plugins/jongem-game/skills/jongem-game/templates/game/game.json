@@ -1,0 +1,17 @@
+{
+  "slug": "__SLUG__",
+  "title": "__TITLE__",
+  "summary": "Replace this with one sentence about the play.",
+  "boards": [
+    {
+      "id": "score",
+      "kind": "score",
+      "direction": "higher",
+      "min": 0,
+      "max": 1000,
+      "perSecond": 1000,
+      "replayable": false,
+      "name": { "ko": "점수", "en": "Score" }
+    }
+  ]
+}
