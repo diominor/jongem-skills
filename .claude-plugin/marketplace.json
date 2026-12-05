@@ -21,8 +21,8 @@
     {
       "name": "jongem-sound",
       "source": {
-        "source": "github",
-        "repo": "diominor/jongem-sound"
+        "source": "url",
+        "url": "https://github.com/diominor/jongem-sound.git"
       },
       "description": "Add sound effects and a chiptune music loop to a web game from a plain description. Synthesized in code: no audio files.",
       "category": "development",
@@ -37,8 +37,8 @@
     {
       "name": "jongem-pixel",
       "source": {
-        "source": "github",
-        "repo": "diominor/jongem-pixel"
+        "source": "url",
+        "url": "https://github.com/diominor/jongem-pixel.git"
       },
       "description": "Make pixel art sprites for a web game as text drawn on canvas, and check them against a written quality standard. No image files.",
       "category": "development",
