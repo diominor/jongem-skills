@@ -10,7 +10,7 @@ One idea in, one game out. Do the phases in order. Stop at a failed gate and fix
 
 `<skill-dir>` below is this skill's folder: `${CLAUDE_SKILL_DIR}`. If that still reads as a literal `${...}` token, your agent did not expand it. Use the folder that holds this file.
 
-Read [reference/platform.md](reference/platform.md) before inventing a score call or a bundle layout, and [reference/originality.md](reference/originality.md) before naming or drawing anything.
+Read [reference/platform.md](reference/platform.md) before inventing a score call or a bundle layout, [reference/originality.md](reference/originality.md) before naming or drawing anything, and [reference/art.md](reference/art.md) before choosing how the art is made.
 
 ## Input
 
@@ -32,7 +32,7 @@ Say which mode you chose and why. The commands for both are in [reference/comman
 2. **Scaffold.** If the game folder does not exist, create it with the repo's scaffold command or `<skill-dir>/scripts/new-game.mjs`, then install dependencies.
    Gate: typecheck passes on the untouched starter.
 3. **Implement.** Follow [phases/implement.md](phases/implement.md).
-   Gate: tests pass. A logic test covers the scoring rule. No new dependency unless the spec says why.
+   Gate: tests pass. A logic test covers the scoring rule. No new dependency unless the spec says why. The art follows the method the spec names.
 4. **Playtest.** Follow [phases/playtest.md](phases/playtest.md).
    Gate: the playtest exits 0. Read the screenshots.
 5. **Balance.** Follow [phases/balance.md](phases/balance.md).

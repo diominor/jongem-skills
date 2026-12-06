@@ -1,0 +1,91 @@
+# Art methods
+
+A game's art comes from one method, named in the spec's **Art** section. The method is a choice, not a rule of the game: changing it later touches `src/draw.ts`, `src/assets/`, and the spec's Art and Originality sections, and nothing in `logic.ts`, `tuning.ts`, or `game.json`.
+
+When the person names a method, use it. When they do not, use `shapes` and say in the spec which other method would suit the fantasy.
+
+## The methods
+
+| Method | What draws it | What ships in the game | Use it for |
+| --- | --- | --- | --- |
+| `shapes` | Canvas paths and text in `draw.ts` | Code only | Abstract games, fast prototypes. The default. |
+| `pixel` | The `jongem-pixel` skill and library, from the same marketplace | Code only: sprites are text drawn on canvas | Characters, pickups, and enemies in a pixel style |
+| `anidoodle` | The Anidoodle skill (`alexgreensh/anidoodle`, Apache-2.0), run outside the game | Image files in `src/assets/` | Painted or pencil stills: a backdrop, a prop, a character pose |
+| another art skill | Any installed skill that outputs image files | Image files in `src/assets/` | Whatever that skill is for |
+
+Use one method per game so the pictures match. A mix (a painted backdrop behind pixel sprites, say) needs a reason in the spec.
+
+Whatever the method, anything that changes with state is drawn in code every frame: the score, a glow that grows, sparks, a highlight on the thing under the finger. A file holds only what stays still.
+
+## Code methods (`shapes`, `pixel`)
+
+Nothing extra to ship. For `pixel`, follow the `jongem-pixel` skill, run its checker, and keep its sprite data in `src/`. Name the method in the spec and you are done.
+
+## File methods (`anidoodle`, any other skill that outputs images)
+
+Every file method follows these rules, so a new one can be swapped in without touching the rest of the game.
+
+**Make the files outside the game.** The drawing tool, its packages, and its browser stay in their own folder. They are never a dependency of the game. Only the finished files are copied in.
+
+**Size.** Render at the size the game draws the picture on the 540×960 stage. Never scale a picture up when drawing. A full-screen backdrop is 540×960. For pixel-style files, scale only by whole numbers and set `ctx.imageSmoothingEnabled = false` before drawing.
+
+**Format.**
+
+| Picture | Format |
+| --- | --- |
+| Opaque, painted, or photographic (a backdrop) | JPEG, quality about 80 |
+| Needs transparency (a character, a prop) | PNG |
+| Vector | Not allowed: the play origin rejects SVG |
+
+Keep the art small. Check the file sizes in `dist/assets/` after the build. Two pictures, a 540×960 JPEG backdrop and a 240×320 PNG prop, came to under 90 KB.
+
+**Load.** Put the files in `src/assets/` and import them, so the build hashes them and the paths stay relative:
+
+```ts
+// src/draw.ts
+import roomUrl from './assets/room.jpg';
+import lampUrl from './assets/lamp.png';
+
+function picture(url: string): HTMLImageElement {
+  const image = new Image();
+  image.src = url;
+  return image;
+}
+
+const room = picture(roomUrl);
+const lamp = picture(lampUrl);
+
+export const picturesReady: Promise<unknown> = Promise.all(
+  [room, lamp].map((image) => image.decode().catch(() => undefined)),
+);
+```
+
+**Wait for the pictures before mounting.** The shell draws the title screen before the first play. If the pictures are still loading, the title is drawn without them.
+
+```ts
+// src/main.ts
+import { draw, picturesReady } from './draw.ts';
+
+picturesReady.then(() => {
+  mountGame({ /* as before */ });
+});
+```
+
+Keep a plain fill as a fallback in `draw.ts`, so a picture that fails to load leaves a playable game, not a blank one.
+
+**Credit.** In the spec's Originality section, name the tool and its license, and say the pictures are original. For a generated image, the tool's terms must let the hub host it, and the prompt must not name another game.
+
+**Check.** The source check and the playtest pass, and the title, playing, and result screenshots show the pictures.
+
+## Anidoodle notes
+
+Follow the Anidoodle skill for drawing. These points are what matter for a game:
+
+- Render a still at the game's real size (`--size 240x320`, not a big one shrunk later).
+- For a transparent prop, leave out the paper fill.
+- Its wash and pen tools round every corner. Fill straight things, such as a window or a table, with plain canvas paths.
+- Render twice and compare the hashes. The same code gives the same file.
+
+## Adding a method
+
+Add a row to the table. A method either ships code (follow the code rules) or ships image files (follow every file rule above). Write any notes it needs in its own section, as Anidoodle's are.

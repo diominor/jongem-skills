@@ -40,6 +40,12 @@ Numbers that change the feel. The same names live in the game's `src/tuning.ts`.
 - The playtest exits 0, with shots of the title, the play, and the result.
 - On the same seeds, the skilled policy beats random, or the rules say this is not a score chase.
 
+## Art
+
+Method: `shapes`
+
+One of `shapes`, `pixel`, `anidoodle`, or another art skill (see the skill's `reference/art.md`). For a method that ships image files, list each picture with its size and format.
+
 ## Juice
 
 - [ ] The accepted input shows on the same step.
