@@ -19,7 +19,7 @@ The hub embeds a game like this:
 ></iframe>
 ```
 
-The frame's origin is opaque. `localStorage` does not stick. Cookies are not sent. The play origin's content security policy allows scripts, styles, images, and connections from that origin only. `eval` and `new Function` are refused. The upload scan rejects remote script URLs and SVG files, and a URL written in a comment still counts.
+The frame's origin is opaque. An image file loaded there counts as cross-origin, so a canvas that has drawn one is tainted: `toDataURL`, `toBlob`, and `getImageData` on it throw. Put that canvas on the page as it is, and never read it back. A dev server does not show this. Only the uploaded game does. `localStorage` does not stick. Cookies are not sent. The play origin's content security policy allows scripts, styles, images, and connections from that origin only. `eval` and `new Function` are refused. The upload scan rejects remote script URLs and SVG files, and a URL written in a comment still counts.
 
 ## Bundle
 
