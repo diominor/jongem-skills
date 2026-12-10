@@ -89,7 +89,7 @@ Follow the Anidoodle skill for drawing. These points are what matter for a game:
 
 ## ai-parts notes
 
-An image model draws parts, not finished scenes. A script cuts them out, and the game puts them together in code. A few dozen parts give many buildings and many outfits. Every file rule above still applies. The first game to use this method was life-fall ([cases/life-fall.md](cases/life-fall.md)). Its scripts in `games/life-fall/art/` of `diominor/jongem-games` are the reference. Copy them and change the sheet list and the part sizes for the new game.
+An image model draws parts, not finished scenes. A script cuts them out, and the game puts them together in code. A few dozen parts give many buildings and many outfits. Every file rule above still applies. The first game to use this method was life-fall ([cases/life-fall.md](cases/life-fall.md)). Its scripts in `games/life-fall/art/` of `diominor/jongem-games` are the reference. Copy them and change the sheet list and the part sizes for the new game. jamkkanman ([cases/jamkkanman.md](cases/jamkkanman.md)) used it for pixel-art rooms and props, which added the pixel notes below.
 
 - **Sheets.** One sheet per kind of part (walls, windows, props, poses). Each part sits apart from the others on a flat magenta (`#FF00FF`) background, so cutting is a color key with no guessing. No text in any picture. The code writes the text.
 - **Style lock.** Send one or two reference pictures with every request. To keep one hero across stages, send the same hero reference with each stage's sheet and change only the clothes in the prompt.
@@ -97,6 +97,8 @@ An image model draws parts, not finished scenes. A script cuts them out, and the
 - **Record.** A manifest in the game's `art/` logs, for every image, the tool, model, full prompt, reference files, date, and hash. Do not delete entries.
 - **Cut and pack.** Cut each part by its connected pixels, scale it to the size the game draws it, and pack all parts into one WebP atlas with a generated index. The same input gives the same files.
 - **Assemble.** Pick parts with the decoration RNG, never the rules RNG. Draw anything that changes with state in code on top.
+- **Pixel art.** An image model draws pixels of uneven size (3–5 source pixels each, varying across one picture). Find the grid from where colors change, take the mean of each cell without its outer edge, then cut the palette. Do not clean up specks afterwards: on a correct grid they are real details. A reference picture with every request keeps the pixel size the same across sheets. Small renders (512) are too coarse to find a grid: use them for layout drafts only.
+- **Cost.** Print each request's image count, tokens, and estimated cost, and log them beside the manifest. Use the expensive model for the first reference picture only, and a cheaper one with that reference for the part sheets.
 - **Keys and terms.** Read the API key from an ignored `.env.local` or the environment only. Before the first sheet, check that the model's current terms allow hosting the output, and write the model id, date, and watermark note in the spec's Art section.
 
 ## Adding a method

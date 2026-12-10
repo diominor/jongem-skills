@@ -21,6 +21,7 @@ A fantasy in one sentence, plus anything already decided (slug, scoring). If the
 Look at the repo before you scaffold. Read its `AGENTS.md` or `CLAUDE.md`, the root `package.json`, and any existing game.
 
 - **Kit mode.** The repo already has a shared game shell (a package such as `@jongem/kit` that exports `mountGame`) and its own commands for scaffold, playtest, balance, and publish draft. Use the repo's commands, layout, and test runner. The repo's own agent guide wins over this skill where they disagree. Use the scripts in `<skill-dir>/scripts/` only for a step the repo has no command for.
+- **Own-engine repo.** The repo already holds a game built on another engine (Phaser, its own canvas loop) with its own commands. Treat it like kit mode: its commands, layout, and agent guide win. Read the shell contract in [reference/platform.md](reference/platform.md) as the list of duties its own shell must cover, not as code to add.
 - **Standalone mode.** Anything else, including an empty folder. The starter in `<skill-dir>/templates/game/` carries its own shell (`src/shell.ts`) and dev SDK stand-in, so one game folder is self-contained. Use the scripts in `<skill-dir>/scripts/`.
 
 Say which mode you chose and why. The commands for both are in [reference/commands.md](reference/commands.md).
