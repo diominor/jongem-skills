@@ -1,6 +1,6 @@
 # Implement
 
-The spec is the source. If code and spec disagree, change the one that is wrong and say which.
+The spec is the source for rules and numbers. `DESIGN.md` is the source for the look, the data shapes, and where code lives. If code disagrees with either, change the one that is wrong and say which.
 
 ## Files
 
@@ -8,7 +8,7 @@ The spec is the source. If code and spec disagree, change the one that is wrong 
 | --- | --- |
 | `src/tuning.ts` | Numbers from the spec. Nothing else. |
 | `src/logic.ts` | `createState`, `step`. No DOM, no `Math.random`, no `Date`, no `performance`. |
-| `src/draw.ts` | Canvas. Reads state. Does not write it. Draws with the spec's art method. |
+| `src/draw.ts` | Canvas. Reads state. Does not write it. Draws with the design's art method. |
 | `src/assets/` | Image files, only when the art method ships files. |
 | `src/game.ts` | `createPlay()` adapts logic to the shell. Calls `session.progress` and `session.end`. |
 | `src/sim.ts` | `createWorld(random)` and `createPolicies(random)` for the balance script. |
@@ -22,12 +22,12 @@ Input bits for sims and the dev probe: `1` held, `2` pressed, `4` released. Pres
 
 ## Order
 
-1. `tuning.ts` and `logic.ts`.
+1. `tuning.ts` and `logic.ts`, with the data shapes from the design.
 2. A test that fails if the scoring rule breaks. Assert the invariant from the spec, not a screenshot. Put it where the repo's test command finds it: the repo's test folder in kit mode, `test/logic.test.ts` in standalone mode (`node:test`, run by `npm test`).
 3. `draw.ts`, then `game.ts` and `sim.ts`. Three policies: `random`, `greedy`, `skilled`. Skilled should be able to beat random when the game is a score chase.
 4. Typecheck and test.
 
-Art: follow [../reference/art.md](../reference/art.md) for the method the spec names. A file method also needs its pictures loaded before `mountGame`. Draw the bare rules with plain shapes first if the pictures are not ready yet. The method changes `draw.ts`, never the rules.
+Art: follow [../reference/art.md](../reference/art.md) for the method the design names. A file method also needs its pictures loaded before `mountGame`. Draw the bare rules with plain shapes first if the pictures are not ready yet. The method changes `draw.ts`, never the rules.
 
 Keep the starter's split. Do not fold logic back into `draw`. Do not add a dependency the shell can already express. Juice comes after the playtest of the bare rules, in the juice phase, unless a helper is required for the rule itself.
 

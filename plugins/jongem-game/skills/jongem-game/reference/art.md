@@ -1,8 +1,8 @@
 # Art methods
 
-A game's art comes from one method, named in the spec's **Art** section. The method is a choice, not a rule of the game: changing it later touches `src/draw.ts`, `src/assets/`, and the spec's Art and Originality sections, and nothing in `logic.ts`, `tuning.ts`, or `game.json`.
+A game's art comes from one method, picked in the blueprint from stills and named in `DESIGN.md` ([../phases/blueprint.md](../phases/blueprint.md)). The method is a choice, not a rule of the game: changing it later touches `src/draw.ts`, `src/assets/`, the design's Look section, and the spec's Originality section, and nothing in `logic.ts`, `tuning.ts`, or `game.json`.
 
-When the person names a method, use it. When they do not, use `shapes` and say in the spec which other method would suit the fantasy.
+When the person names a method, use it. When they do not, show stills of two or three candidates and let them pick.
 
 ## The methods
 

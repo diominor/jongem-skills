@@ -1,7 +1,7 @@
 {
   "name": "jongem-game",
-  "version": "0.2.0",
-  "description": "Take one game idea to a tested, upload-ready JonGem web game: spec, scaffold, implement, playtest, balance, juice, publish draft.",
+  "version": "0.3.0",
+  "description": "Take one game idea to a tested, upload-ready JonGem web game: spec, scaffold, blueprint, implement, playtest, balance, juice, publish draft, retro.",
   "author": {
     "name": "diominor",
     "url": "https://github.com/diominor"

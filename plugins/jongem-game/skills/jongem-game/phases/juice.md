@@ -19,4 +19,4 @@ The session's `random()` is for the rules only. Decoration that draws from it sh
 
 Skip an item the spec does not ask for. Check the spec's juice list to match the code, then run the playtest again.
 
-A generated image or clip needs a license line in the spec. Prompts for those assets must not name another game. Pictures follow the spec's art method in [../reference/art.md](../reference/art.md).
+A generated image or clip needs a license line in the spec. Prompts for those assets must not name another game. Pictures follow the design's art method in [../reference/art.md](../reference/art.md).

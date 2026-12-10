@@ -101,9 +101,9 @@ plugins/jongem-game/
   agents/                                playtester, balance-analyst
   skills/jongem-game/
     SKILL.md                             단계와 통과 기준
-    phases/                              단계별 지침 6개
+    phases/                              단계별 지침 8개
     reference/                           플랫폼 규칙, 독창성, 명령
-    templates/                           스펙 양식, 게임 스타터
+    templates/                           스펙과 설계 양식, 게임 스타터
     scripts/                             new-game, playtest, balance, check-source, publish-draft
 ```
 

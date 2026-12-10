@@ -42,9 +42,7 @@ Numbers that change the feel. The same names live in the game's `src/tuning.ts`.
 
 ## Art
 
-Method: `shapes`
-
-One of `shapes`, `pixel`, `anidoodle`, `ai-parts`, or another art skill (see the skill's `reference/art.md`). For a method that ships image files, list each picture with its size and format.
+What the screen must show and how it should feel: the hero, the threats, the mood, what must read at a glance. The art method, the palette, and the picture list are chosen in the blueprint and live in `DESIGN.md`. Name a method here only when the person already chose one.
 
 ## Decisions
 
