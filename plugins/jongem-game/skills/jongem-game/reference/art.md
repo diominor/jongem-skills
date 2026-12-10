@@ -11,6 +11,7 @@ When the person names a method, use it. When they do not, use `shapes` and say i
 | `shapes` | Canvas paths and text in `draw.ts` | Code only | Abstract games, fast prototypes. The default. |
 | `pixel` | The `jongem-pixel` skill and library, from the same marketplace | Code only: sprites are text drawn on canvas | Characters, pickups, and enemies in a pixel style |
 | `anidoodle` | The Anidoodle skill (`alexgreensh/anidoodle`, Apache-2.0), run outside the game | Image files in `src/assets/` | Painted or pencil stills: a backdrop, a prop, a character pose |
+| `ai-parts` | An image model (Nano Banana 2 so far) makes sheets of parts, a script cuts them into one atlas, and the game assembles them | One atlas image and a parts index in `src/` | Many variations from few pictures: buildings from walls, windows, and props, a hero whose clothes change |
 | another art skill | Any installed skill that outputs image files | Image files in `src/assets/` | Whatever that skill is for |
 
 Use one method per game so the pictures match. A mix (a painted backdrop behind pixel sprites, say) needs a reason in the spec.
@@ -85,6 +86,18 @@ Follow the Anidoodle skill for drawing. These points are what matter for a game:
 - For a transparent prop, leave out the paper fill.
 - Its wash and pen tools round every corner. Fill straight things, such as a window or a table, with plain canvas paths.
 - Render twice and compare the hashes. The same code gives the same file.
+
+## ai-parts notes
+
+An image model draws parts, not finished scenes. A script cuts them out, and the game puts them together in code. A few dozen parts give many buildings and many outfits. Every file rule above still applies. The first game to use this method was life-fall ([cases/life-fall.md](cases/life-fall.md)). Its scripts in `games/life-fall/art/` of `diominor/jongem-games` are the reference. Copy them and change the sheet list and the part sizes for the new game.
+
+- **Sheets.** One sheet per kind of part (walls, windows, props, poses). Each part sits apart from the others on a flat magenta (`#FF00FF`) background, so cutting is a color key with no guessing. No text in any picture. The code writes the text.
+- **Style lock.** Send one or two reference pictures with every request. To keep one hero across stages, send the same hero reference with each stage's sheet and change only the clothes in the prompt.
+- **Candidates.** Make more than one candidate per sheet, look at them, and write the chosen one into the sheet list. Keep the raw sheets outside the repo.
+- **Record.** A manifest in the game's `art/` logs, for every image, the tool, model, full prompt, reference files, date, and hash. Do not delete entries.
+- **Cut and pack.** Cut each part by its connected pixels, scale it to the size the game draws it, and pack all parts into one WebP atlas with a generated index. The same input gives the same files.
+- **Assemble.** Pick parts with the decoration RNG, never the rules RNG. Draw anything that changes with state in code on top.
+- **Keys and terms.** Read the API key from an ignored `.env.local` or the environment only. Before the first sheet, check that the model's current terms allow hosting the output, and write the model id, date, and watermark note in the spec's Art section.
 
 ## Adding a method
 

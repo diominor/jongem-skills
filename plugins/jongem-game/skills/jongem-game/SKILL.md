@@ -10,7 +10,7 @@ One idea in, one game out. Do the phases in order. Stop at a failed gate and fix
 
 `<skill-dir>` below is this skill's folder: `${CLAUDE_SKILL_DIR}`. If that still reads as a literal `${...}` token, your agent did not expand it. Use the folder that holds this file.
 
-Read [reference/platform.md](reference/platform.md) before inventing a score call or a bundle layout, [reference/originality.md](reference/originality.md) before naming or drawing anything, and [reference/art.md](reference/art.md) before choosing how the art is made.
+Read [reference/platform.md](reference/platform.md) before inventing a score call or a bundle layout, [reference/originality.md](reference/originality.md) before naming or drawing anything, [reference/art.md](reference/art.md) before choosing how the art is made, and [reference/decisions.md](reference/decisions.md) before settling how the game should feel. The decisions are questions, not rules. Each game answers them in its spec, and [reference/cases/](reference/cases/) holds how earlier games answered.
 
 ## Input
 
@@ -41,10 +41,13 @@ Say which mode you chose and why. The commands for both are in [reference/comman
    Gate: the spec's juice list matches the code. If motion changed, run the playtest again.
 7. **Publish draft.** Follow [phases/publish.md](phases/publish.md).
    Gate: the production build succeeds, the source check is clean, the playtest report says the dev hook is absent, and the upload draft is what you hand the person who uploads.
+8. **Retro.** Follow [phases/retro.md](phases/retro.md) once the person calls the game done, or after a long round of feedback.
+   Gate: the game has a case file in `reference/cases/`, and each new question is in `reference/decisions.md` or the reply says why none was added.
 
 ## Definition of done
 
 - Spec, `tuning.ts`, and `game.json` name the same numbers.
+- The spec's Decisions match the code. Nothing the person turned down has come back.
 - Lint (when the repo has one), typecheck, test, playtest, and balance have been run for this slug.
 - Title, playing, and result screenshots exist and you have looked at them.
 - The reply includes the upload draft.

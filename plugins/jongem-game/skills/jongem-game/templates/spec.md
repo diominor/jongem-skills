@@ -44,9 +44,19 @@ Numbers that change the feel. The same names live in the game's `src/tuning.ts`.
 
 Method: `shapes`
 
-One of `shapes`, `pixel`, `anidoodle`, or another art skill (see the skill's `reference/art.md`). For a method that ships image files, list each picture with its size and format.
+One of `shapes`, `pixel`, `anidoodle`, `ai-parts`, or another art skill (see the skill's `reference/art.md`). For a method that ships image files, list each picture with its size and format.
+
+## Decisions
+
+Answers to the questions in the skill's `reference/decisions.md` that fit this game. One line each: the question, the answer, why, and the source. A later pass reads this before changing anything it covers. Update the answer and its reason when the person changes their mind.
+
+| Question | Answer | Why | Source |
+| -------- | ------ | --- | ------ |
+| <question from decisions.md, or an open Rules or Scoring question> | <answer> | <why, a few words> | asked / assumed / assumed (ask) |
 
 ## Juice
+
+Defaults. Where a Decision above sets a different limit, rewrite the line to that limit and name the Decision.
 
 - [ ] The accepted input shows on the same step.
 - [ ] Squash or ease is short.
