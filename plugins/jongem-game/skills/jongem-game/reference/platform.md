@@ -21,6 +21,8 @@ The hub embeds a game like this:
 
 The frame's origin is opaque. An image file loaded there counts as cross-origin, so a canvas that has drawn one is tainted: `toDataURL`, `toBlob`, and `getImageData` on it throw. Put that canvas on the page as it is, and never read it back. A dev server does not show this. Only the uploaded game does. `localStorage` does not stick. Cookies are not sent. The play origin's content security policy allows scripts, styles, images, and connections from that origin only. `eval` and `new Function` are refused. The upload scan rejects remote script URLs and SVG files, and a URL written in a comment still counts.
 
+**Size.** The frame is smaller than the phone. On a 375-wide iPhone the hub gives the game about 359×666 CSS pixels, not 375×812. A stage that scales by a fraction (the shell's letterboxed 540×960) only shrinks a little. A pixel stage that zooms by whole numbers falls a step: a 180-wide stage needs 360 for 2×, gets 1×, and sits small in the middle. A playtest at 390×844 does not show this. Run one at 359×666 too.
+
 ## Bundle
 
 - A folder whose top file is `index.html`, with relative asset URLs. With Vite that is `base: './'`.
@@ -50,7 +52,7 @@ Values are whole numbers from 0 to 2^53−1. Guard a missing SDK, so the page st
 
 **Replayable boards.** After the hub answers `start(onBegin)`, the game runs a fixed step. Each step calls `tick(input)` with a whole number from 0 to 2^24−1, and all chance comes from `random()`. No `Date` or `performance` in the score, no reading pixels for the score, and the rules must not touch the DOM. Set `replayable: true` on that board in `game.json`, and pass `stepHz` (1–120) to the shell.
 
-**Save.** `save` / `load` keep one JSON slot per player, within a 64 KiB text limit. Use them only when the spec asks. A replayable score must not depend on the save.
+**Save.** `save` / `load` keep one JSON slot per player: 64 KiB of text, nesting 32 deep at most, 1 MiB per player in all, one save every 2 seconds. Errors come back as `too_large`, `too_deep`, `not_json`, `too_often`, `signed_out`, or `unavailable`. Check size and depth before sending, debounce saves, and start from a default save when `load` fails. Put a version number in the data and migrate old versions on load. Use save only when the spec asks. A replayable score must not depend on the save.
 
 ## The shell contract
 
